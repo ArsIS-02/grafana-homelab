@@ -1,0 +1,329 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {"type": "grafana", "uid": "-- Grafana --"},
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      },
+      {
+        "datasource": {"type": "elasticsearch", "uid": "eg27m552vbgn4e"},
+        "enable": true,
+        "hide": false,
+        "iconColor": "rgba(255, 196, 0, 1)",
+        "name": "Прогоны SOC canary",
+        "target": {
+          "query": "soc_canary:true",
+          "tagsField": "source",
+          "textField": "message",
+          "timeField": "timestamp"
+        }
+      }
+    ]
+  },
+  "description": "Сквозная ежедневная проверка GELF → Graylog → TicketBridge → IRIS → Zabbix. Успешный canary автоматически закрывает только собственный алерт как Legitimate.",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "liveNow": false,
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 0},
+      "id": 10,
+      "panels": [],
+      "title": "Текущее состояние",
+      "type": "row"
+    },
+    {
+      "datasource": {"type": "alexanderzobnin-zabbix-datasource", "uid": "eg2asfb9khv5sa"},
+      "description": "Результат последнего полного прогона: исходное сообщение найдено, событие Graylog и алерт IRIS созданы, собственный алерт закрыт, метрика принята Zabbix.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "mappings": [
+            {"options": {"0": {"color": "red", "index": 0, "text": "ОШИБКА"}, "1": {"color": "green", "index": 1, "text": "Цепочка работает"}}, "type": "value"}
+          ],
+          "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": 0}, {"color": "green", "value": 1}]},
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 6, "w": 8, "x": 0, "y": 1},
+      "id": 1,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.2.4",
+      "targets": [
+        {
+          "application": {"filter": ""},
+          "datasource": {"type": "alexanderzobnin-zabbix-datasource", "uid": "eg2asfb9khv5sa"},
+          "functions": [],
+          "group": {"filter": "/.*/"},
+          "host": {"filter": "homeserver.monitoring.test"},
+          "item": {"filter": "/SOC canary: last end-to-end result$/"},
+          "itemTag": {"filter": ""},
+          "options": {"showDisabledItems": false, "skipEmptyValues": true},
+          "queryType": "0",
+          "refId": "A",
+          "resultFormat": "time_series",
+          "schema": 12
+        }
+      ],
+      "title": "Последний результат",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "alexanderzobnin-zabbix-datasource", "uid": "eg2asfb9khv5sa"},
+      "description": "Время последнего heartbeat. Оно должно обновляться ежедневно; триггер Zabbix считает метрику устаревшей через 26 часов.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "thresholds": {"mode": "absolute", "steps": [{"color": "text", "value": 0}]},
+          "unit": "dateTimeFromNow"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 6, "w": 8, "x": 8, "y": 1},
+      "id": 2,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.2.4",
+      "targets": [
+        {
+          "application": {"filter": ""},
+          "datasource": {"type": "alexanderzobnin-zabbix-datasource", "uid": "eg2asfb9khv5sa"},
+          "functions": [],
+          "group": {"filter": "/.*/"},
+          "host": {"filter": "homeserver.monitoring.test"},
+          "item": {"filter": "/SOC canary heartbeat$/"},
+          "itemTag": {"filter": ""},
+          "options": {"showDisabledItems": false, "skipEmptyValues": true},
+          "queryType": "0",
+          "refId": "A",
+          "resultFormat": "time_series",
+          "schema": 12
+        }
+      ],
+      "title": "Последний heartbeat",
+      "transformations": [
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Последний heartbeat",
+            "binary": {"left": "SOC canary heartbeat", "operator": "*", "right": "1000"},
+            "mode": "binary",
+            "replaceFields": true
+          }
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "alexanderzobnin-zabbix-datasource", "uid": "eg2asfb9khv5sa"},
+      "description": "Общее время от отправки GELF до подтверждённого автозакрытия собственного алерта IRIS.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "decimals": 1,
+          "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": 0}, {"color": "yellow", "value": 90}, {"color": "red", "value": 180}]},
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 6, "w": 8, "x": 16, "y": 1},
+      "id": 3,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.2.4",
+      "targets": [
+        {
+          "application": {"filter": ""},
+          "datasource": {"type": "alexanderzobnin-zabbix-datasource", "uid": "eg2asfb9khv5sa"},
+          "functions": [],
+          "group": {"filter": "/.*/"},
+          "host": {"filter": "homeserver.monitoring.test"},
+          "item": {"filter": "/SOC canary: end-to-end latency$/"},
+          "itemTag": {"filter": ""},
+          "options": {"showDisabledItems": false, "skipEmptyValues": true},
+          "queryType": "0",
+          "refId": "A",
+          "resultFormat": "time_series",
+          "schema": 12
+        }
+      ],
+      "title": "Сквозная задержка",
+      "type": "stat"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 7},
+      "id": 11,
+      "panels": [],
+      "title": "История за 24 часа",
+      "type": "row"
+    },
+    {
+      "datasource": {"type": "alexanderzobnin-zabbix-datasource", "uid": "eg2asfb9khv5sa"},
+      "description": "Изменение сквозной задержки по прогонам. Ожидаемое значение обычно меньше 90 секунд; тайм-аут события Graylog — 180 секунд.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "palette-classic"},
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "секунды",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 15,
+            "gradientMode": "none",
+            "hideFrom": {"legend": false, "tooltip": false, "viz": false},
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 7,
+            "scaleDistribution": {"type": "linear"},
+            "showPoints": "always",
+            "spanNulls": false,
+            "stacking": {"group": "A", "mode": "none"},
+            "thresholdsStyle": {"mode": "line"}
+          },
+          "decimals": 1,
+          "min": 0,
+          "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": 0}, {"color": "red", "value": 180}]},
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 9, "w": 16, "x": 0, "y": 8},
+      "id": 4,
+      "options": {
+        "legend": {"calcs": ["lastNotNull", "max"], "displayMode": "list", "placement": "bottom", "showLegend": true},
+        "tooltip": {"hideZeros": false, "mode": "single", "sort": "none"}
+      },
+      "pluginVersion": "13.2.4",
+      "targets": [
+        {
+          "application": {"filter": ""},
+          "datasource": {"type": "alexanderzobnin-zabbix-datasource", "uid": "eg2asfb9khv5sa"},
+          "functions": [],
+          "group": {"filter": "/.*/"},
+          "host": {"filter": "homeserver.monitoring.test"},
+          "item": {"filter": "/SOC canary: end-to-end latency$/"},
+          "itemTag": {"filter": ""},
+          "options": {"showDisabledItems": false, "skipEmptyValues": true},
+          "queryType": "0",
+          "refId": "A",
+          "resultFormat": "time_series",
+          "schema": 12
+        }
+      ],
+      "title": "Задержка по прогонам",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "alexanderzobnin-zabbix-datasource", "uid": "eg2asfb9khv5sa"},
+      "description": "1 — прогон успешен, 0 — одна из стадий не выполнена. Подробности и код ошибки находятся в canary-state.json на redos-server.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "custom": {"fillOpacity": 80, "hideFrom": {"legend": false, "tooltip": false, "viz": false}, "lineWidth": 0},
+          "mappings": [
+            {"options": {"0": {"color": "red", "index": 0, "text": "Ошибка"}, "1": {"color": "green", "index": 1, "text": "Успех"}}, "type": "value"}
+          ],
+          "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": 0}, {"color": "green", "value": 1}]},
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 9, "w": 8, "x": 16, "y": 8},
+      "id": 5,
+      "options": {
+        "alignValue": "left",
+        "legend": {"displayMode": "list", "placement": "bottom", "showLegend": false},
+        "mergeValues": false,
+        "rowHeight": 0.8,
+        "showValue": "auto",
+        "tooltip": {"hideZeros": false, "mode": "single", "sort": "none"}
+      },
+      "pluginVersion": "13.2.4",
+      "targets": [
+        {
+          "application": {"filter": ""},
+          "datasource": {"type": "alexanderzobnin-zabbix-datasource", "uid": "eg2asfb9khv5sa"},
+          "functions": [],
+          "group": {"filter": "/.*/"},
+          "host": {"filter": "homeserver.monitoring.test"},
+          "item": {"filter": "/SOC canary: last end-to-end result$/"},
+          "itemTag": {"filter": ""},
+          "options": {"showDisabledItems": false, "skipEmptyValues": true},
+          "queryType": "0",
+          "refId": "A",
+          "resultFormat": "time_series",
+          "schema": 12
+        }
+      ],
+      "title": "Результаты прогонов",
+      "type": "state-timeline"
+    },
+    {
+      "gridPos": {"h": 4, "w": 24, "x": 0, "y": 17},
+      "id": 6,
+      "options": {
+        "code": {"language": "plaintext", "showLineNumbers": false, "showMiniMap": false},
+        "content": "Canary запускается ежедневно в 09:13 на redos-server. Он создаёт уникальное безопасное GELF-сообщение, проверяет Graylog, TicketBridge и IRIS, затем закрывает только собственный алерт как **Closed / Legitimate**. Один прогон должен создавать ровно одно событие Graylog, один алерт IRIS и одно уведомление `alert_created`.\n\n[Руководство в HomeWiki](https://homewiki.apps.monitoring.test/rules/art-soc-canary) · [Открыть Zabbix](https://zabbix.apps.monitoring.test/zabbix/) · [Открыть IRIS](https://iris.apps.monitoring.test/alerts)",
+        "mode": "markdown"
+      },
+      "pluginVersion": "13.2.4",
+      "title": "Что проверяется",
+      "transparent": true,
+      "type": "text"
+    }
+  ],
+  "preload": false,
+  "refresh": "5m",
+  "schemaVersion": 41,
+  "tags": ["soc", "canary", "graylog", "iris", "zabbix"],
+  "templating": {"list": []},
+  "time": {"from": "now-24h", "to": "now"},
+  "timepicker": {},
+  "timezone": "Asia/Yekaterinburg",
+  "title": "SOC canary",
+  "uid": "ds-soc-canary",
+  "version": 1,
+  "weekStart": ""
+}
