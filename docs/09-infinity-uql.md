@@ -23,9 +23,13 @@
    среднее — это `mean`.
 6. **`where` с датами:** сравнивайте только числа (`tounixtime`). Строковые
    ISO-сравнения и сравнение Date-объектов не работают (молча дают 0 строк).
-7. **Скаляры и строки** из JSON backend-парсер (`parser: backend`,
-   `root_selector`) часто отдаёт пустым — для них надёжнее
-   `parser: uql` + `parse-json | scope "поле"`.
+7. **stat-панель рендерит из UQL только СКАЛЯРЫ.** Объект `{"m": 9.7}`
+   от summarize без `scope` покажет «No data». Всегда завершайте запрос
+   `... | summarize "m"=mean("x") | scope "m"`.
+8. **Строки и скаляры из JSON** backend-парсер с `root_selector` отдаёт
+   пустым; надёжный серверный обход — `parser: backend` БЕЗ root_selector
+   (вся таблица объекта) + в stat-панели `reduceOptions.fields: "^имя$"`
+   (выбор колонки по имени).
 
 ## Рабочие примеры
 
@@ -50,10 +54,11 @@ parse-json | scope "data"
 | summarize "closed_30d"=count()
 ```
 
-Статус кластера OpenSearch (строка):
+Строки из JSON через stat+fields (серверный обход, рекомендуется):
 
 ```
-parse-json | scope "status"
+# target: parser=backend, url /_cluster/health, без root_selector
+# панель stat: reduceOptions.fields = "^status$"
 ```
 
 ## Ограничение: нет now()

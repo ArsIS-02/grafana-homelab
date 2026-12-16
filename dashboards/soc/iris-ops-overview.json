@@ -1065,7 +1065,7 @@
     "type": "yesoreyeram-infinity-datasource",
     "uid": "iris-readonly"
    },
-   "description": "Среднее время от открытия до закрытия инцидента (UQL по API IRIS, часы). Проверено: совпадает с эталонным расчётом.",
+   "description": "Среднее время от открытия до закрытия инцидента, часы (UQL по API IRIS). Проверено совпадение с эталоном: 9.7 ч.",
    "fieldConfig": {
     "defaults": {
      "color": {
@@ -1082,7 +1082,7 @@
        }
       ]
      },
-     "unit": "h"
+     "unit": "short"
     },
     "overrides": []
    },
@@ -1121,7 +1121,7 @@
      "refId": "A",
      "source": "url",
      "type": "json",
-     "uql": "parse-json | scope \"data\" | extend \"cd\"=todatetime(\"closed_at\") | extend \"id\"=todatetime(\"initial_date\") | extend \"dur_ms\"=diff(\"cd\",\"id\") | extend \"dur_h\"=div(\"dur_ms\",3600000) | summarize \"mttr_avg\"=mean(\"dur_h\")",
+     "uql": "parse-json | scope \"data\" | extend \"cd\"=todatetime(\"closed_at\") | extend \"id\"=todatetime(\"initial_date\") | extend \"dur_ms\"=diff(\"cd\",\"id\") | extend \"dur_h\"=div(\"dur_ms\",3600000) | summarize \"m\"=mean(\"dur_h\") | scope \"m\"",
      "url": "https://iris.apps.monitoring.test/api/v2/cases?per_page=500",
      "url_options": {
       "data": "",
@@ -1129,7 +1129,7 @@
      }
     }
    ],
-   "title": "MTTR: среднее время закрытия",
+   "title": "MTTR: среднее время закрытия, ч",
    "transformations": [],
    "type": "stat"
   },
@@ -1138,7 +1138,7 @@
     "type": "yesoreyeram-infinity-datasource",
     "uid": "iris-readonly"
    },
-   "description": "Кейсы, закрытые за последние 30 дней. Порог — константа в UQL (текущая дата минус 30 дн. на момент настройки 16.12.2026); раз в ~месяц порог нужно сдвигать — UQL не имеет now().",
+   "description": "Кейсы, закрытые за последние 30 дней. Порог — константа unixtime (настроен 16.12.2026); раз в ~месяц сдвигать в запросе панели — UQL не имеет now().",
    "fieldConfig": {
     "defaults": {
      "color": {
@@ -1155,7 +1155,7 @@
        }
       ]
      },
-     "unit": "h"
+     "unit": "short"
     },
     "overrides": []
    },
@@ -1194,7 +1194,7 @@
      "refId": "A",
      "source": "url",
      "type": "json",
-     "uql": "parse-json | scope \"data\" | extend \"cd\"=todatetime(\"closed_at\") | extend \"c\"=tounixtime(\"cd\") | where \"c\" > 1794854726557 | summarize \"closed_30d\"=count()",
+     "uql": "parse-json | scope \"data\" | extend \"cd\"=todatetime(\"closed_at\") | extend \"c\"=tounixtime(\"cd\") | where \"c\" > 1794854726557 | summarize \"n\"=count() | scope \"n\"",
      "url": "https://iris.apps.monitoring.test/api/v2/cases?per_page=500",
      "url_options": {
       "data": "",
@@ -1202,7 +1202,7 @@
      }
     }
    ],
-   "title": "Закрыто за 30 дней",
+   "title": "Закрыто за 30 дней, шт",
    "transformations": [],
    "type": "stat"
   }
@@ -1236,5 +1236,5 @@
  "timezone": "Asia/Yekaterinburg",
  "title": "IRIS: оперативная сводка",
  "uid": "iris-ops-overview",
- "version": 11
+ "version": 13
 }

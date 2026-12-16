@@ -6,7 +6,7 @@
     "type": "yesoreyeram-infinity-datasource",
     "uid": "graylog-api"
    },
-   "description": "lb_status ноды Graylog: alive = нода принимает трафик.",
+   "description": "lb_status ноды Graylog (колонка из /api/system): alive = нода принимает трафик.",
    "fieldConfig": {
     "defaults": {
      "color": {
@@ -41,7 +41,7 @@
      "calcs": [
       "lastNotNull"
      ],
-     "fields": "",
+     "fields": "^lb_status$",
      "values": false
     },
     "showPercentChange": false,
@@ -56,11 +56,10 @@
      },
      "format": "table",
      "method": "GET",
-     "parser": "uql",
+     "parser": "backend",
      "refId": "A",
      "source": "url",
      "type": "json",
-     "uql": "parse-json | scope \"lb_status\"",
      "url": "https://graylog.apps.monitoring.test/api/system",
      "url_options": {
       "data": "",
@@ -112,7 +111,7 @@
      "calcs": [
       "lastNotNull"
      ],
-     "fields": "",
+     "fields": "^lifecycle$",
      "values": false
     },
     "showPercentChange": false,
@@ -121,12 +120,14 @@
    },
    "targets": [
     {
-     "datasource": null,
+     "datasource": {
+      "type": "yesoreyeram-infinity-datasource",
+      "uid": "graylog-api"
+     },
      "format": "table",
      "method": "GET",
      "parser": "backend",
      "refId": "A",
-     "root_selector": "lifecycle",
      "source": "url",
      "type": "json",
      "url": "https://graylog.apps.monitoring.test/api/system",
@@ -145,7 +146,7 @@
     "type": "yesoreyeram-infinity-datasource",
     "uid": "graylog-api"
    },
-   "description": "Пропускная способность обработки журналов Graylog, сообщений/с (эндпоинт /api/system/throughput).",
+   "description": "Пропускная способность обработки журналов Graylog, сообщений/с (/api/system/throughput).",
    "fieldConfig": {
     "defaults": {
      "color": {
@@ -180,7 +181,7 @@
      "calcs": [
       "lastNotNull"
      ],
-     "fields": "",
+     "fields": "^throughput$",
      "values": false
     },
     "showPercentChange": false,
@@ -195,11 +196,10 @@
      },
      "format": "table",
      "method": "GET",
-     "parser": "uql",
+     "parser": "backend",
      "refId": "A",
      "source": "url",
      "type": "json",
-     "uql": "parse-json | scope \"throughput\"",
      "url": "https://graylog.apps.monitoring.test/api/system/throughput",
      "url_options": {
       "data": "",
@@ -284,7 +284,7 @@
     "type": "yesoreyeram-infinity-datasource",
     "uid": "opensearch-api"
    },
-   "description": "red=критично, yellow=деgraded, green=ok. Причина прошлого yellow: 2 неразмещённые реплики ISM-индексов (исправлено 16.12).",
+   "description": "red=критично, yellow=degraded, green=ok.",
    "fieldConfig": {
     "defaults": {
      "color": {
@@ -319,7 +319,7 @@
      "calcs": [
       "lastNotNull"
      ],
-     "fields": "",
+     "fields": "^status$",
      "values": false
     },
     "showPercentChange": false,
@@ -334,11 +334,10 @@
      },
      "format": "table",
      "method": "GET",
-     "parser": "uql",
+     "parser": "backend",
      "refId": "A",
      "source": "url",
      "type": "json",
-     "uql": "parse-json | scope \"status\"",
      "url": "https://opensearch.apps.monitoring.test/_cluster/health",
      "url_options": {
       "data": "",
@@ -423,6 +422,7 @@
     "type": "elasticsearch",
     "uid": "eg242vho5o45cc"
    },
+   "description": "Число документов в индексах graylog_* по полю timestamp.",
    "fieldConfig": {
     "defaults": {
      "color": {
@@ -463,7 +463,7 @@
     {
      "bucketAggs": [
       {
-       "field": "@timestamp",
+       "field": "timestamp",
        "id": "1",
        "settings": {
         "interval": "auto",
@@ -483,7 +483,7 @@
      ],
      "query": "*",
      "refId": "A",
-     "timeField": "@timestamp"
+     "timeField": "timestamp"
     }
    ],
    "title": "Поток документов graylog_* (индексация логов)",
@@ -543,5 +543,5 @@
  "timezone": "Asia/Yekaterinburg",
  "title": "Graylog: здоровье индексации",
  "uid": "graylog-health",
- "version": 2
+ "version": 4
 }
