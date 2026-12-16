@@ -1,0 +1,547 @@
+{
+ "id": 3070594363588608,
+ "panels": [
+  {
+   "datasource": {
+    "type": "yesoreyeram-infinity-datasource",
+    "uid": "graylog-api"
+   },
+   "description": "lb_status ноды Graylog: alive = нода принимает трафик.",
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "fixedColor": "green",
+      "mode": "fixed"
+     },
+     "decimals": 0,
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": 0
+       }
+      ]
+     },
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 0,
+    "y": 0
+   },
+   "id": 1,
+   "options": {
+    "colorMode": "value",
+    "graphMode": "none",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "showPercentChange": false,
+    "textMode": "auto",
+    "wideLayout": true
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "yesoreyeram-infinity-datasource",
+      "uid": "graylog-api"
+     },
+     "format": "table",
+     "method": "GET",
+     "parser": "uql",
+     "refId": "A",
+     "source": "url",
+     "type": "json",
+     "uql": "parse-json | scope \"lb_status\"",
+     "url": "https://graylog.apps.monitoring.test/api/system",
+     "url_options": {
+      "data": "",
+      "method": "GET"
+     }
+    }
+   ],
+   "title": "Статус Graylog (LB)",
+   "transformations": [],
+   "type": "stat"
+  },
+  {
+   "datasource": {
+    "type": "yesoreyeram-infinity-datasource",
+    "uid": "graylog-api"
+   },
+   "description": "Стадия жизненного цикла ноды (running = обработка сообщений включена).",
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "fixedColor": "blue",
+      "mode": "fixed"
+     },
+     "decimals": 0,
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "blue",
+        "value": 0
+       }
+      ]
+     },
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 4,
+    "y": 0
+   },
+   "id": 2,
+   "options": {
+    "colorMode": "value",
+    "graphMode": "none",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "showPercentChange": false,
+    "textMode": "auto",
+    "wideLayout": true
+   },
+   "targets": [
+    {
+     "datasource": null,
+     "format": "table",
+     "method": "GET",
+     "parser": "backend",
+     "refId": "A",
+     "root_selector": "lifecycle",
+     "source": "url",
+     "type": "json",
+     "url": "https://graylog.apps.monitoring.test/api/system",
+     "url_options": {
+      "data": "",
+      "method": "GET"
+     }
+    }
+   ],
+   "title": "Lifecycle",
+   "transformations": [],
+   "type": "stat"
+  },
+  {
+   "datasource": {
+    "type": "yesoreyeram-infinity-datasource",
+    "uid": "graylog-api"
+   },
+   "description": "Пропускная способность обработки журналов Graylog, сообщений/с (эндпоинт /api/system/throughput).",
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "fixedColor": "yellow",
+      "mode": "fixed"
+     },
+     "decimals": 1,
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "yellow",
+        "value": 0
+       }
+      ]
+     },
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 8,
+    "y": 0
+   },
+   "id": 3,
+   "options": {
+    "colorMode": "value",
+    "graphMode": "none",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "showPercentChange": false,
+    "textMode": "auto",
+    "wideLayout": true
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "yesoreyeram-infinity-datasource",
+      "uid": "graylog-api"
+     },
+     "format": "table",
+     "method": "GET",
+     "parser": "uql",
+     "refId": "A",
+     "source": "url",
+     "type": "json",
+     "uql": "parse-json | scope \"throughput\"",
+     "url": "https://graylog.apps.monitoring.test/api/system/throughput",
+     "url_options": {
+      "data": "",
+      "method": "GET"
+     }
+    }
+   ],
+   "title": "Throughput, msg/s",
+   "transformations": [],
+   "type": "stat"
+  },
+  {
+   "datasource": {
+    "type": "yesoreyeram-infinity-datasource",
+    "uid": "graylog-api"
+   },
+   "description": "Суммарное число ошибок индексирования (Index Failures). Должно быть 0. Росло до 107k до фикса пайплайна event_code 16.12.2026.",
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "fixedColor": "red",
+      "mode": "fixed"
+     },
+     "decimals": 0,
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "red",
+        "value": 0
+       }
+      ]
+     },
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 12,
+    "y": 0
+   },
+   "id": 4,
+   "options": {
+    "colorMode": "value",
+    "graphMode": "none",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "showPercentChange": false,
+    "textMode": "auto",
+    "wideLayout": true
+   },
+   "targets": [
+    {
+     "datasource": null,
+     "format": "table",
+     "method": "GET",
+     "parser": "backend",
+     "refId": "A",
+     "root_selector": "total",
+     "source": "url",
+     "type": "json",
+     "url": "https://graylog.apps.monitoring.test/api/system/indexer/failures?limit=1",
+     "url_options": {
+      "data": "",
+      "method": "GET"
+     }
+    }
+   ],
+   "title": "Ошибки индексирования (всего)",
+   "transformations": [],
+   "type": "stat"
+  },
+  {
+   "datasource": {
+    "type": "yesoreyeram-infinity-datasource",
+    "uid": "opensearch-api"
+   },
+   "description": "red=критично, yellow=деgraded, green=ok. Причина прошлого yellow: 2 неразмещённые реплики ISM-индексов (исправлено 16.12).",
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "fixedColor": "green",
+      "mode": "fixed"
+     },
+     "decimals": 0,
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": 0
+       }
+      ]
+     },
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 16,
+    "y": 0
+   },
+   "id": 5,
+   "options": {
+    "colorMode": "value",
+    "graphMode": "none",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "showPercentChange": false,
+    "textMode": "auto",
+    "wideLayout": true
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "yesoreyeram-infinity-datasource",
+      "uid": "opensearch-api"
+     },
+     "format": "table",
+     "method": "GET",
+     "parser": "uql",
+     "refId": "A",
+     "source": "url",
+     "type": "json",
+     "uql": "parse-json | scope \"status\"",
+     "url": "https://opensearch.apps.monitoring.test/_cluster/health",
+     "url_options": {
+      "data": "",
+      "method": "GET"
+     }
+    }
+   ],
+   "title": "Статус кластера OpenSearch",
+   "transformations": [],
+   "type": "stat"
+  },
+  {
+   "datasource": {
+    "type": "yesoreyeram-infinity-datasource",
+    "uid": "opensearch-api"
+   },
+   "description": "unassigned_shards — шарды без выделенного узла. Должно быть 0.",
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "fixedColor": "purple",
+      "mode": "fixed"
+     },
+     "decimals": 0,
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "purple",
+        "value": 0
+       }
+      ]
+     },
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 20,
+    "y": 0
+   },
+   "id": 6,
+   "options": {
+    "colorMode": "value",
+    "graphMode": "none",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "showPercentChange": false,
+    "textMode": "auto",
+    "wideLayout": true
+   },
+   "targets": [
+    {
+     "datasource": null,
+     "format": "table",
+     "method": "GET",
+     "parser": "backend",
+     "refId": "A",
+     "root_selector": "unassigned_shards",
+     "source": "url",
+     "type": "json",
+     "url": "https://opensearch.apps.monitoring.test/_cluster/health",
+     "url_options": {
+      "data": "",
+      "method": "GET"
+     }
+    }
+   ],
+   "title": "Неразмещённые шарды",
+   "transformations": [],
+   "type": "stat"
+  },
+  {
+   "datasource": {
+    "type": "elasticsearch",
+    "uid": "eg242vho5o45cc"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "palette-classic"
+     },
+     "custom": {
+      "axisBorderShow": false,
+      "axisCenteredZero": false,
+      "drawStyle": "line",
+      "fillOpacity": 15,
+      "lineWidth": 1,
+      "showPoints": "never",
+      "spanNulls": true
+     },
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 24,
+    "x": 0,
+    "y": 4
+   },
+   "id": 7,
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom",
+     "showLegend": false
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "targets": [
+    {
+     "bucketAggs": [
+      {
+       "field": "@timestamp",
+       "id": "1",
+       "settings": {
+        "interval": "auto",
+        "min_doc_count": 0
+       },
+       "type": "date_histogram"
+      }
+     ],
+     "datasource": {
+      "type": "elasticsearch",
+      "uid": "eg242vho5o45cc"
+     },
+     "metrics": [
+      {
+       "type": "count"
+      }
+     ],
+     "query": "*",
+     "refId": "A",
+     "timeField": "@timestamp"
+    }
+   ],
+   "title": "Поток документов graylog_* (индексация логов)",
+   "type": "timeseries"
+  },
+  {
+   "datasource": {
+    "type": "yesoreyeram-infinity-datasource",
+    "uid": "graylog-api"
+   },
+   "description": "Пустая таблица = ошибок нет. Здесь появляются записи вида event_code type mismatch — след проверять mapping индекса.",
+   "gridPos": {
+    "h": 6,
+    "w": 24,
+    "x": 0,
+    "y": 12
+   },
+   "id": 8,
+   "options": {
+    "showHeader": true,
+    "sortBy": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "yesoreyeram-infinity-datasource",
+      "uid": "graylog-api"
+     },
+     "format": "table",
+     "method": "GET",
+     "parser": "backend",
+     "refId": "A",
+     "root_selector": "failures",
+     "source": "url",
+     "type": "json",
+     "url": "https://graylog.apps.monitoring.test/api/system/indexer/failures?limit=10",
+     "url_options": {
+      "data": "",
+      "method": "GET"
+     }
+    }
+   ],
+   "title": "Последние ошибки индексирования (до 10)",
+   "type": "table"
+  }
+ ],
+ "refresh": "30s",
+ "schemaVersion": 41,
+ "tags": [
+  "graylog",
+  "opensearch"
+ ],
+ "time": {
+  "from": "now-6h",
+  "to": "now"
+ },
+ "timezone": "Asia/Yekaterinburg",
+ "title": "Graylog: здоровье индексации",
+ "uid": "graylog-health",
+ "version": 2
+}

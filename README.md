@@ -20,6 +20,8 @@
 | cAdvisor | контейнеры Podman/Docker | «Контейнеры» |
 | blackbox_exporter | доступность сервисов и сроки сертификатов | «Сервисы» |
 | Alertmanager (webhook) | активные и недавние алерты | «Алерты» |
+| IRIS REST API (Infinity) | кейсы, MTTR, закрытия за 30 дней | «IRIS: оперативная сводка» |
+| Graylog / OpenSearch API (Infinity) | здоровье индексации, ошибки, throughput | «Graylog: здоровье индексации» |
 | Graylog (OpenSearch) | логи, события безопасности, аннотации | «Логи Graylog», «Безопасность» |
 | Loki | живой поток логов | «Логи (Loki)» |
 | Zabbix | хосты, не охваченные Prometheus | «Обзор Zabbix» |
