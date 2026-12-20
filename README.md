@@ -76,11 +76,18 @@
 | SOC | Зрелость лаборатории (Lab Score) | `ds-labscore` |
 | SOC | Реагирование (SOC) | `ds-response` |
 | SOC | SOC canary | `ds-soc-canary` |
+| SOC | [SOC: метрики и покрытие](dashboards/soc/soc-kpi-overview.json) | `soc-kpi-overview` |
 
 Дашборды «Зрелость лаборатории» и «Реагирование» читают метрики из событий `tool=labscore`, `tool=ticketbridge` и `tool:blockboard` в OpenSearch Graylog: рост числа детектов, покрытие рунбуками HomeWiki, техники MITRE, тикеты GLPI, корреляция инцидентов, блокировки IOC. На обоих включены аннотации алертов Graylog (`gl-events_*`) — срабатывания правил видны прямо на графиках.
 
 «SOC canary» показывает результат сквозной проверки GELF → Graylog → TicketBridge → IRIS, heartbeat
 и задержку по метрикам Zabbix `soc.canary.*`. По умолчанию выбраны последние 24 часа.
+
+«SOC: метрики и покрытие» получает из Prometheus рассчитанные по IRIS MTTA и MTTR за 30 дней,
+вердикты закрытия, долю false positive, покрытие физических активов и сроки пересмотра исключений.
+Синтетические canary и ATT&CK smoke в оперативные показатели не входят. MTTA измеряется до первого
+события истории после создания алерта, MTTR — до `resolved_at`. Отсутствие `expires_at` у исключения
+отображается отдельно и не означает бессрочное разрешение.
 
 ## Алертинг Grafana
 
